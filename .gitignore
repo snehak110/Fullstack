@@ -1,0 +1,22 @@
+# Root .gitignore for fullstack-project
+
+# Node
+node_modules/
+
+# Env
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+
+# Build outputs
+/frontend/build/
+/backend/dist/
+
+# IDE
+.vscode/
