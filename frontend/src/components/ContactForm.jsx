@@ -1,34 +1,41 @@
-import axios from "axios";
 import { useState } from "react";
 
-export default function ContactForm() {
+function ContactForm() {
   const [form, setForm] = useState({
     fullName: "",
     email: "",
     mobile: "",
-    city: "",
+    city: ""
   });
 
-  const handleChange = e => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const submitForm = async () => {
-    await axios.post("http://localhost:5000/api/contact", form);
-    alert("Contact form submitted");
+  const submit = () => {
+    alert("Form submitted successfully");
     setForm({ fullName: "", email: "", mobile: "", city: "" });
   };
 
   return (
     <div>
       <h2>Contact Us</h2>
-      <input name="fullName" placeholder="Full Name" value={form.fullName} onChange={handleChange} /><br />
-      <input name="email" placeholder="Email" value={form.email} onChange={handleChange} /><br />
-      <input name="mobile" placeholder="Mobile" value={form.mobile} onChange={handleChange} /><br />
-      <input name="city" placeholder="City" value={form.city} onChange={handleChange} /><br />
-      <button onClick={submitForm}>Submit</button>
+
+      <input placeholder="Full Name"
+        value={form.fullName}
+        onChange={e => setForm({ ...form, fullName: e.target.value })} /><br/>
+
+      <input placeholder="Email"
+        value={form.email}
+        onChange={e => setForm({ ...form, email: e.target.value })} /><br/>
+
+      <input placeholder="Mobile"
+        value={form.mobile}
+        onChange={e => setForm({ ...form, mobile: e.target.value })} /><br/>
+
+      <input placeholder="City"
+        value={form.city}
+        onChange={e => setForm({ ...form, city: e.target.value })} /><br/>
+
+      <button onClick={submit}>Submit</button>
     </div>
   );
 }
 
-
+export default ContactForm;
